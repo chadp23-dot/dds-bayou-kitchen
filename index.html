@@ -85,12 +85,15 @@
     border:2px solid var(--gold);
     box-shadow:0 6px 20px rgba(59,28,42,.45);
   }
-  .side-tab.left{left:0; transform:translateY(-50%) rotate(180deg); border-radius:10px 0 0 10px;}
+  .side-tab.left{left:0; transform:translateY(-50%); border-radius:0 10px 10px 0;}
   .side-tab.right{right:0; transform:translateY(-50%); border-radius:10px 0 0 10px;}
   .side-tab .arr{display:inline-flex; align-items:center; justify-content:center; color:var(--gold-light); line-height:0;}
   .side-tab .arr svg{width:19px; height:19px; display:block;}
-  /* The left tab itself is flipped 180deg, so flip its arrow back: it must point straight DOWN. The right tab is not flipped: its arrow points straight UP. */
-  .side-tab.left .arr svg{transform:rotate(180deg);}
+  /* Side tab standard: the two arrows sit opposite each other and never point sideways.
+     Left Book Now reads top to bottom, so the W of Now is the lowest letter: its arrow comes
+     after the words in the markup, sits UNDER the words under that W, and points straight DOWN.
+     Right Back To Top: its arrow comes before the words in the markup, sits ON TOP of the
+     words above them, and points straight UP. */
   .side-tab:hover, .side-tab:focus{background:var(--navy-mid); color:#fff;}
 
   .wrap{max-width:1140px; margin:0 auto; padding:0 20px;}
@@ -571,7 +574,7 @@
 </nav>
 
 <a class="side-tab left" href="#book">Book Now <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 14l7 7 7-7"/></svg></span></a>
-<a class="side-tab right" href="#top">Back To Top <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3"/><path d="M5 10l7-7 7 7"/></svg></span></a>
+<a class="side-tab right" href="#top"><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3"/><path d="M5 10l7-7 7 7"/></svg></span> Back To Top</a>
 
 <header class="hero">
   <div class="hero-bg">
